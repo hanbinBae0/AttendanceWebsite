@@ -1,0 +1,63 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() { return request.auth != null; }
+    function userDoc(uid) { return get(/databases/$(database)/documents/users/$(uid)); }
+    function isAdmin() { return signedIn() && userDoc(request.auth.uid).data.role == 'admin'; }
+    function classDoc(classId) { return get(/databases/$(database)/documents/classes/$(classId)); }
+    function isTeacherOfClass(classId) {
+      return signedIn() && (
+        isAdmin() || (classDoc(classId).data.teacherIds != null &&
+        request.auth.uid in classDoc(classId).data.teacherIds)
+      );
+    }
+
+    // Users: allow users to read their own profile; admins can read all
+    match /users/{userId} {
+      allow read: if signedIn() && (userId == request.auth.uid || isAdmin());
+
+      // Users can update their own profile but cannot escalate privileges (role)
+      allow update: if signedIn() && userId == request.auth.uid &&
+        request.resource.data.role == resource.data.role; // role unchanged
+
+      // Create own profile; clients cannot create admin roles
+      allow create: if signedIn() && userId == request.auth.uid &&
+        (!('role' in request.resource.data) || request.resource.data.role == 'teacher');
+
+      // Admins can modify any user document
+      allow write: if isAdmin();
+    }
+
+    // Classes: readable to signed-in, writable only by admins
+    match /classes/{classId} {
+      allow read: if signedIn();
+      allow write: if isAdmin();
+    }
+
+    // Students: readable by admins and teachers assigned to the class; writable by admins/assigned teachers
+    match /students/{studentId} {
+      allow read: if signedIn() && (isAdmin() || isTeacherOfClass(resource.data.classId));
+      allow create: if signedIn() && (isAdmin() || isTeacherOfClass(request.resource.data.classId));
+      allow update, delete: if signedIn() && (isAdmin() || isTeacherOfClass(resource.data.classId));
+    }
+
+    // Attendance: admins and assigned teachers only; validate basic schema
+    match /attendance/{attendanceId} {
+      allow read: if signedIn() && (isAdmin() || isTeacherOfClass(resource.data.classId));
+
+      // Create attendance record (mark present)
+      allow create: if signedIn() && (
+        isAdmin() || isTeacherOfClass(request.resource.data.classId)
+      ) && request.resource.data.keys().hasAll(['classId','studentId','dateId','present'])
+        && request.resource.data.present == true;
+
+      // Delete attendance record (mark absent)
+      allow delete: if signedIn() && (
+        isAdmin() || isTeacherOfClass(resource.data.classId)
+      );
+
+      // Prevent updates that change ownership/keys; prefer create/delete only
+      allow update: if false;
+    }
+  }
+}

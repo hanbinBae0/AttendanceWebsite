@@ -1,0 +1,46 @@
+# Node / Vite
+node_modules/
+dist/
+build/
+.vite/
+.cache/
+.tmp/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Caches
+.eslintcache
+.parcel-cache/
+.turbo/
+
+# Firebase
+.firebase/
+firebase-debug.log
+firestore-debug.log
+functions/node_modules/
+functions/lib/
+functions/dist/
+
+# Env & OS
+.env
+.env.local
+.env.development
+.env.production
+.env.*.local
+.env.*
+!.env.example
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+
+# Vercel
+.vercel/
+
+# Tests/coverage
+coverage/
