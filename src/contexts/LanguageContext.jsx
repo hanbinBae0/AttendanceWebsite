@@ -45,6 +45,16 @@ const translations = {
     teacherView: '선생님 화면',
     classes: '반',
     sortBy: '정렬',
+    sortNameAZ: '정렬: 이름 A→Z',
+    sortAttendanceHighLow: '정렬: 출석률 높은 순',
+    sortAttendanceLowHigh: '정렬: 출석률 낮은 순',
+    sortSizeStudents: '정렬: 학생 수',
+    show: '보기',
+    presentOnly: '출석만',
+    absentOnly: '결석만',
+    all: '전체',
+    searchClasses: '반 검색',
+    noStudentsMatchFilter: '이 필터에 해당하는 학생이 없습니다.',
     
     // Dashboard
     dailyDashboard: '일일 대시보드',
@@ -117,7 +127,7 @@ const translations = {
     assignedClasses: '배정된 반',
     noTeachers: '등록된 선생님이 없습니다.',
     unknown: '알 수 없음',
-    available: '사용 가능한',
+    available: ' ',
     chooseClassToManage: '선생님을 관리할 반을 선택하세요',
     allTeachersAssignedTitle: '모든 선생님이 배정되었습니다!',
     noTeachersAssignedYet: '이 반에 배정된 선생님이 없습니다',
@@ -126,6 +136,7 @@ const translations = {
     enterYourName: '성명을 입력하세요',
     nameWillBeDisplayed: '이 이름은 학생들과 관리자에게 표시됩니다',
     pleaseEnterName: '이름을 입력해주세요',
+  
     
     // Messages
     mustBeSignedIn: '로그인이 필요합니다',
@@ -180,6 +191,16 @@ const translations = {
     teacherView: 'Teacher View',
     classes: 'Classes',
     sortBy: 'Sort',
+    sortNameAZ: 'Sort: Name A→Z',
+    sortAttendanceHighLow: 'Sort: Attendance High→Low',
+    sortAttendanceLowHigh: 'Sort: Attendance Low→High',
+    sortSizeStudents: 'Sort: Size (Students)',
+    show: 'Show',
+    presentOnly: 'Present only',
+    absentOnly: 'Absent only',
+    all: 'All',
+    searchClasses: 'Search classes',
+    noStudentsMatchFilter: 'No students match this filter.',
     
     // Dashboard
     dailyDashboard: 'Daily Dashboard',

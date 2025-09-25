@@ -408,14 +408,24 @@ export async function getAvailableDates() {
   }
 }
 
-// Helper function to format dateId to readable date
+// Parse a YYYY-MM-DD string into a local Date (no timezone shift)
+function parseDateIdToLocal(dateId) {
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(dateId);
+  if (!m) return null;
+  const y = Number(m[1]);
+  const mo = Number(m[2]) - 1;
+  const d = Number(m[3]);
+  return new Date(y, mo, d, 0, 0, 0, 0); // local midnight
+}
+
+// Helper function to format dateId to readable date (stable across timezones)
 export function formatDateId(dateId) {
   try {
-    // dateId format: "2025-08-26"
-    const date = new Date(dateId);
+    const date = parseDateIdToLocal(dateId);
+    if (!date) return dateId;
+
     const today = new Date();
-    const yesterday = new Date(today);
-    yesterday.setDate(today.getDate() - 1);
+    const yesterday = new Date(today.getFullYear(), today.getMonth(), today.getDate() - 1);
 
     // Localize Today/Yesterday based on saved language
     const savedLang = typeof window !== 'undefined' ? localStorage.getItem('attendance-app-language') : 'ko';

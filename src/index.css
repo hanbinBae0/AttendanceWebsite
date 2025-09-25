@@ -437,18 +437,18 @@ label {
   
   /* Mobile date navigation */
   .date-nav-mobile {
-    flex-direction: column !important;
-    gap: var(--spacing-sm) !important;
+    flex-direction: row !important;
     align-items: center !important;
+    gap: var(--spacing-sm) !important;
   }
   
   .date-nav-mobile .flex-1 {
-    order: -1;
-    width: 100% !important;
+    order: 0;
+    width: auto !important;
   }
   
   .date-nav-mobile button {
-    min-width: 100px !important;
+    min-width: 44px !important;
     justify-content: center;
   }
   

@@ -250,24 +250,24 @@ function DailyDashboard() {
             <div className="flex gap-2 flex-1 w-full-mobile">
               <input
                 className="input"
-                placeholder="Search classes..."
+                placeholder={`${t('searchClasses')}...`}
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
               />
               <select className="select" value={sortBy} onChange={(e) => setSortBy(e.target.value)}>
-                <option value="name">Sort: Name A→Z</option>
-                <option value="percDesc">Sort: Attendance High→Low</option>
-                <option value="percAsc">Sort: Attendance Low→High</option>
-                <option value="sizeDesc">Sort: Size (Students)</option>
+                <option value="name">{t('sortNameAZ')}</option>
+                <option value="percDesc">{t('sortAttendanceHighLow')}</option>
+                <option value="percAsc">{t('sortAttendanceLowHigh')}</option>
+                <option value="sizeDesc">{t('sortSizeStudents')}</option>
               </select>
             </div>
             <div className="flex items-center gap-2 w-full-mobile" style={{ flexWrap: 'wrap' }}>
               <div className="flex items-center gap-2">
-                <span className="text-muted text-sm">Show:</span>
+                <span className="text-muted text-sm">{t('show')}:</span>
                 {[
-                  { key: 'all', label: 'All' },
-                  { key: 'present', label: 'Present only' },
-                  { key: 'absent', label: 'Absent only' }
+                  { key: 'all', label: t('all') || 'All' },
+                  { key: 'present', label: t('presentOnly') },
+                  { key: 'absent', label: t('absentOnly') }
                 ].map(opt => (
                   <span
                     key={opt.key}
@@ -381,7 +381,7 @@ function DailyDashboard() {
                 </div>
                 {classData.students.filter(s => studentFilter === 'all' ? true : studentFilter === 'present' ? s.isPresent : !s.isPresent).length === 0 && (
                   <div className="text-muted text-center py-6" style={{ fontSize: '0.9rem' }}>
-                    No students match this filter.
+                    {t('noStudentsMatchFilter')}
                   </div>
                 )}
                 
